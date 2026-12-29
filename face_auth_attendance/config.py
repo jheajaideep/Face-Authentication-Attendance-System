@@ -16,7 +16,7 @@ class FaceConfig:
 @dataclass(frozen=True)
 class SpoofConfig:
     motion_window: int = 10  # frames
-    motion_threshold: float = 300.0  # heuristic, tuned empirically
+    motion_threshold: float = 2.0  # average pixel difference (0-255 scale); calibrate with printed motion_score
 
 
 @dataclass(frozen=True)

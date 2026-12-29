@@ -38,7 +38,10 @@ def basic_spoof_check(face_history: List[np.ndarray]) -> bool:
     """
 
     if len(face_history) < SPOOF_CONFIG.motion_window:
-        return True  # insufficient evidence, do not block
+        return False  # insufficient evidence: wait for more frames, do not mark yet
     motion_score = _measure_face_motion(face_history[-SPOOF_CONFIG.motion_window :])
+    # Debug aid for calibration: compare a real face vs a still photo,
+    # then set motion_threshold between the two scores in config.py.
+    print(f"motion_score={motion_score:.2f} threshold={SPOOF_CONFIG.motion_threshold}")
     return motion_score >= SPOOF_CONFIG.motion_threshold
 

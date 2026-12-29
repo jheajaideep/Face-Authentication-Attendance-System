@@ -47,6 +47,7 @@ def recognize_and_mark(action: str) -> None:
             found, face_rect = detect_largest_face(gray, detector)
 
             if not found:
+                live_face_history.clear()  # stale frames must not count as motion
                 cv2.putText(frame, "No face detected", (20, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
                 cv2.imshow("Attendance", frame)
             else:
