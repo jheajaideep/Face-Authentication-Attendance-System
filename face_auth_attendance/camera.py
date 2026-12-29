@@ -2,19 +2,25 @@
 Camera access utilities.
 """
 
+import platform
+
 import cv2
 
 
 def open_default_camera() -> cv2.VideoCapture:
     """
-    Open the default camera.
+    Open the default camera with the right backend for the OS.
 
-    On Windows, using CAP_DSHOW often avoids driver issues.
+    CAP_DSHOW is Windows-only; on macOS the backend is AVFoundation.
+    Using the wrong backend makes the camera fail to open.
     """
 
-    # NOTE: CAP_DSHOW is ignored on non-Windows platforms but is harmless.
-    capture = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+    if platform.system() == "Darwin":  # macOS
+        capture = cv2.VideoCapture(0, cv2.CAP_AVFOUNDATION)
+    elif platform.system() == "Windows":
+        capture = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+    else:
+        capture = cv2.VideoCapture(0)
     if not capture.isOpened():
         raise RuntimeError("Cannot access camera. Ensure a webcam is available and not in use.")
     return capture
-
